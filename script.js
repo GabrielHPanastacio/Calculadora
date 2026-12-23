@@ -56,6 +56,8 @@ function limparVisor() {
     operadorAtual = null;
     deveLimparVisor = false;
     atualizarVisor("0");
+
+    btnPonto.disabled = false;
 }
 
 function adicionarNumero(numero) {
@@ -65,6 +67,32 @@ function adicionarNumero(numero) {
     } else {
         atualizarVisor(visor.textContent + numero);
     }
+
+    btnPonto.disabled = visor.textContent.includes(".");
+}
+
+function adicionarPonto() {
+    if (deveLimparVisor) {
+        atualizarVisor("0.");
+        deveLimparVisor = false;
+        btnPonto.disabled = true;
+        return;
+    }
+    if (!visor.textContent.includes(".")) {
+        atualizarVisor(visor.textContent + ".");
+        btnPonto.disabled = true;
+    }
+}
+
+function apagarUltimoDigito() {
+    if (deveLimparVisor) return;
+    if (visor.textContent.length <= 1) {
+        atualizarVisor("0");
+    } else {
+        atualizarVisor(visor.textContent.slice(0, -1));
+    }
+    // Reabilita o botão de ponto caso o usuário tenha apagado o "."
+    btnPonto.disabled = visor.textContent.includes(".");
 }
 
 function arredondarResultado(numero) {
@@ -79,6 +107,8 @@ function definirOperador(operador) {
     primeiroNumero = visor.textContent;
     operadorAtual = operador;
     deveLimparVisor = true;
+
+    btnPonto.disabled = false;
 }
 
 function avaliarOperacao() {
@@ -88,7 +118,6 @@ function avaliarOperacao() {
     segundoNumero = visor.textContent;
     const resultado = operar(operadorAtual, primeiroNumero, segundoNumero);
 
-    // Trata a mensagem sarcástica da divisão por 0
     if (typeof resultado === "string") {
         atualizarVisor(resultado);
         primeiroNumero = "";
@@ -102,14 +131,18 @@ function avaliarOperacao() {
     primeiroNumero = String(resultadoFormatado);
     operadorAtual = null;
     deveLimparVisor = true;
+
+    btnPonto.disabled = false;
 }
 
-// Eventos
 botoesNumero.forEach(btn => {
     btn.addEventListener("click", () => adicionarNumero(btn.textContent));
 });
 
 btnLimpar.addEventListener("click", limparVisor);
+
+const btnPonto = document.getElementById("btn-ponto");
+const btnApagar = document.getElementById("btn-apagar");
 
 const botoesOperador = document.querySelectorAll(".btn-operador");
 const btnIgual = document.getElementById("btn-igual");
@@ -119,3 +152,18 @@ botoesOperador.forEach(btn => {
 });
 
 btnIgual.addEventListener("click", avaliarOperacao);
+
+btnPonto.addEventListener("click", adicionarPonto);
+btnApagar.addEventListener("click", apagarUltimoDigito);
+
+window.addEventListener("keydown", (evento) => {
+    if (evento.key >= "0" && evento.key <= "9") adicionarNumero(evento.key);
+    if (evento.key === "." || evento.key === ",") adicionarPonto();
+    if (evento.key === "=" || evento.key === "Enter") {
+        evento.preventDefault(); // Evita reacionar o último botão clicado
+        avaliarOperacao();
+    }
+    if (evento.key === "Backspace") apagarUltimoDigito();
+    if (evento.key === "Escape") limparVisor();
+    if (["+", "-", "*", "/"].includes(evento.key)) definirOperador(evento.key);
+});
