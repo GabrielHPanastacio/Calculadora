@@ -40,15 +40,12 @@ function operar(operador, num1, num2) {
     }
 }
 
-// Elementos do DOM
 const visor = document.getElementById("visor");
 const botoesNumero = document.querySelectorAll(".btn-numero");
 const btnLimpar = document.getElementById("btn-limpar");
 
-// Controle de estado do visor
 let deveLimparVisor = false;
 
-// Funções de exibição
 function atualizarVisor(valor) {
     visor.textContent = valor;
 }
@@ -70,6 +67,43 @@ function adicionarNumero(numero) {
     }
 }
 
+function arredondarResultado(numero) {
+    return Math.round(numero * 1000) / 1000;
+}
+
+function definirOperador(operador) {
+   
+    if (operadorAtual !== null && !deveLimparVisor) {
+        avaliarOperacao();
+    }
+    primeiroNumero = visor.textContent;
+    operadorAtual = operador;
+    deveLimparVisor = true;
+}
+
+function avaliarOperacao() {
+    
+    if (operadorAtual === null || deveLimparVisor) return;
+
+    segundoNumero = visor.textContent;
+    const resultado = operar(operadorAtual, primeiroNumero, segundoNumero);
+
+    // Trata a mensagem sarcástica da divisão por 0
+    if (typeof resultado === "string") {
+        atualizarVisor(resultado);
+        primeiroNumero = "";
+        operadorAtual = null;
+        deveLimparVisor = true;
+        return;
+    }
+
+    const resultadoFormatado = arredondarResultado(resultado);
+    atualizarVisor(resultadoFormatado);
+    primeiroNumero = String(resultadoFormatado);
+    operadorAtual = null;
+    deveLimparVisor = true;
+}
+
 // Eventos
 botoesNumero.forEach(btn => {
     btn.addEventListener("click", () => adicionarNumero(btn.textContent));
@@ -77,3 +111,11 @@ botoesNumero.forEach(btn => {
 
 btnLimpar.addEventListener("click", limparVisor);
 
+const botoesOperador = document.querySelectorAll(".btn-operador");
+const btnIgual = document.getElementById("btn-igual");
+
+botoesOperador.forEach(btn => {
+    btn.addEventListener("click", () => definirOperador(btn.dataset.operador));
+});
+
+btnIgual.addEventListener("click", avaliarOperacao);
