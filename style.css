@@ -1,0 +1,91 @@
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, sans-serif;
+}
+
+body {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    min-height: 100vh;
+    background-color: #121212;
+}
+
+.calculadora {
+    width: 320px;
+    background-color: #1e1e1e;
+    border-radius: 16px;
+    padding: 20px;
+    box-shadow: 0 12px 32px rgba(0, 0, 0, 0.5);
+}
+
+.visor {
+    width: 100%;
+    height: 80px;
+    background-color: #141414;
+    color: #ffffff;
+    font-size: 2.5rem;
+    text-align: right;
+    padding: 16px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    display: flex;
+    align-items: center;
+    justify-content: flex-end;
+    overflow: hidden;
+}
+
+.botoes {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 10px;
+}
+
+button {
+    height: 60px;
+    border: none;
+    border-radius: 10px;
+    font-size: 1.25rem;
+    font-weight: 500;
+    cursor: pointer;
+    background-color: #2d2d2d;
+    color: #f5f5f5;
+    transition: background-color 0.15s ease;
+}
+
+button:hover {
+    background-color: #3d3d3d;
+}
+
+.btn-largo {
+    grid-column: span 2;
+}
+
+.btn-operador {
+    background-color: #ff9500;
+    color: #ffffff;
+}
+
+.btn-operador:hover {
+    background-color: #e08600;
+}
+
+.btn-acao {
+    background-color: #404040;
+    color: #ff6b6b;
+}
+
+.btn-acao:hover {
+    background-color: #505050;
+}
+
+#btn-igual {
+    background-color: #34c759;
+    color: #ffffff;
+}
+
+#btn-igual:hover {
+    background-color: #2db34d;
+}
